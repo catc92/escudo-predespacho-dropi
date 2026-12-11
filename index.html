@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escudo Pre-Despacho MCP — Dropi</title>
+<meta name="claude:search" content="Tablero ejecutivo oscuro con acentos naranja que evalúa un pedido contraentrega de Dropi antes del despacho: stock, margen, transportadoras, riesgo del comprador y semáforo de decisión. Incluye guion de WhatsApp copiable y resumen de impacto de la cuenta.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#14100d;--panel:#1f1914;--line:#3a2f26;--text:#f4ece4;--mute:#a99a8b;--orange:#ff7a1a;--amber:#f5b50a;--green:#34c77b;--red:#ef5350}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.sem{display:flex;gap:14px;align-items:flex-start;border-left:6px solid var(--amber)}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--amber);flex:none;box-shadow:0 0 0 6px rgba(245,181,10,.18)}
+.sem h2{font-size:20px;color:var(--amber);margin-bottom:6px}
+.sem p{margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}@media (max-width:420px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi small{color:var(--mute);display:block;font-size:12.5px}
+.kpi b{display:block;font-size:26px;margin:4px 0;color:var(--orange)}
+.kpi span{font-size:12.5px;color:var(--mute)}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--mute);font-weight:600;font-size:13px}
+tr.best td{background:rgba(255,122,26,.12)}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+textarea{width:100%;min-height:210px;background:#120e0b;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;cursor:pointer;border-radius:8px;padding:10px 14px;border:1px solid var(--orange);background:transparent;color:var(--orange)}
+button.main{background:var(--orange);color:#1a0f06;font-weight:700}
+button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.lock{display:none;margin-top:12px;padding:12px;border-radius:8px;background:rgba(239,83,80,.12);border:1px solid var(--red)}
+.lock.on{display:block}
+.src{font-size:12.5px;color:var(--mute);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{height:26px;border-radius:6px;display:flex;align-items:center;padding-left:10px;font-weight:700;color:#1a0f06}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Escudo Pre-Despacho MCP — Dropi</h1>
+<p class="sub">Molino Eléctrico Moledor De Café (ID 586627) · 1 unidad · $69.900 COP contraentrega · Sincelejo, Sucre · comprador ***1072 · 11 de diciembre de 2026</p>
+
+<div class="src"><b>Origen de los datos.</b> Stock, costo, ciudad, cotización de transportadoras y huella digital se consultaron en vivo con dropi-mcp en modo lectura. El análisis es efímero: no se guarda ni se perfila nada fuera de esta sesión. El botón “Autorizar Despacho” queda en modo simulación de seguridad y no invoca create_order.</div>
+
+<section class="panel sem" aria-live="polite">
+<div class="dot" aria-hidden="true"></div>
+<div>
+<h2>Semáforo amarillo: retener y confirmar por WhatsApp</h2>
+<p>El stock, el margen y la cobertura están bien, pero la probabilidad de entrega del comprador es 66,67 %, por debajo del 75 % que exige el verde y dentro del rango 45–74 % del amarillo. El perfil es esporádico, con etiqueta de riesgo “Segura” y 33,33 % de probabilidad de devolución.</p>
+</div>
+</section>
+
+<section class="kpis">
+<div class="kpi"><small>Stock verificado (en vivo)</small><b>100 uds</b><span>Producto simple, sin variaciones. Supera el umbral de 5.</span></div>
+<div class="kpi"><small>Margen neto estimado</small><b id="mg">—</b><span>$69.900 − $26.000 costo − $17.755,5 flete (ENVIA)</span></div>
+<div class="kpi"><small>Mejor transportadora</small><b>ENVIA</b><span>Flete $17.755,5 COP · servicio normal · cobertura nacional</span></div>
+<div class="kpi"><small>Probabilidad de entrega</small><b>66,67 %</b><span>Devolución: 33,33 % · Perfil esporádico · Etiqueta Dropi: Segura (100 % en estados finales)</span></div>
+</section>
+
+<section class="panel">
+<h2>Cotización en vivo, Sincelejo (código DANE 70001000), contraentrega</h2>
+<div class="wrap"><table>
+<thead><tr><th>Transportadora</th><th>Servicio</th><th>Costo total envío (COP)</th><th>Margen neto (COP)</th><th>Estado</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<p class="sub" style="margin:10px 0 0">Cuatro transportadoras cotizaron y cuatro devolvieron “no disponible para este envío”. TCC se muestra con su costo total real, seguro incluido. <b style="color:var(--orange)">Elegir ENVIA ahorra $7.356,5 COP frente a TCC en este envío.</b></p>
+</section>
+
+<section class="panel">
+<h2>Acción operativa: confirmar antes de despachar</h2>
+<textarea id="wa" aria-label="Guion de WhatsApp" readonly>Hola [Nombre], te escribimos de [Tu tienda] por tu pedido del Molino Eléctrico Moledor De Café 😊
+
+Antes de enviarlo queremos confirmar tres datos para que te llegue sin contratiempos:
+
+📍 Dirección y barrio en Sincelejo: [dirección completa]. ¿Es correcta?
+💵 Valor a pagar al recibir: $69.900 COP, en efectivo. El envío ya está incluido.
+🕘 Horario: la transportadora pasa en la jornada de la mañana o de la tarde, ¿cuál prefieres?
+
+Si confirmas, despachamos hoy mismo. Quedamos atentos. ¡Gracias!</textarea>
+<div class="row">
+<button id="cp">Copiar guion</button>
+<button class="main" id="au">Autorizar Despacho (Modo Seguro - Sin crear orden real)</button>
+</div>
+<div class="lock" id="lk" role="alert"><b>Candado humano activo.</b> No se creó ninguna orden y create_order no fue invocado. Para despachar de verdad, confirma primero con el comprador por WhatsApp y da una autorización expresa en el chat.</div>
+</section>
+
+<section class="panel">
+<h2>Impacto de la cuenta con el Escudo</h2>
+<p class="sub">Base histórica auditada previamente con list_orders en dropi-mcp (57 órdenes totales; 52 comerciales tras depurar 5 pruebas sin guía: 41 entregadas = 78,85 %). Proyección conservadora por cada 100 órdenes: 88,27 % (+9,42 pp · +11,95 % más entregas · ~$223.162 COP de impacto económico estimado).</p>
+<div class="bars">
+<div class="bar" style="width:78.85%;background:var(--mute)">78,85 % entrega actual</div>
+<div class="bar" style="width:88.27%;background:var(--orange)">88,27 % con Escudo (+9,42 pp)</div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+var price=69900,cost=26000;
+var carriers=[
+["ENVIA","normal",17755.5],["INTERRAPIDISIMO","normal",21514.5],["DOMINA","normal",20188.6],["TCC","normal",25112,"<b>$25.112,0</b><br><small>flete $24.063,5 + seguro $1.048,5</small>"],
+["VELOCES","normal",null],["JAMV-DRIVE","normal",null],["WIILOG","normal",null],["DEROCHA-EXPRESS","normal",null]];
+var cop=function(n){return "$"+n.toLocaleString("es-CO",{minimumFractionDigits:1,maximumFractionDigits:1})};
+var ok=carriers.filter(function(c){return c[2]!==null}).sort(function(a,b){return a[2]-b[2]});
+var bad=carriers.filter(function(c){return c[2]===null});
+var m=price-cost-ok[0][2];
+document.getElementById("mg").textContent=cop(m)+" · "+(m/price*100).toFixed(1).replace(".",",")+" %";
+var h="";
+ok.forEach(function(c,i){var mm=price-cost-c[2];
+h+="<tr"+(i===0?' class="best"':"")+"><td>"+c[0]+(i===0?' <span class="tag">recomendada</span>':"")+"</td><td>"+c[1]+"</td><td>"+(c[3]||cop(c[2]))+"</td><td>"+cop(mm)+" ("+(mm/price*100).toFixed(2).replace(".",",")+" %)</td><td class=\"ok\">Con cobertura</td></tr>"});
+bad.forEach(function(c){h+="<tr><td>"+c[0]+"</td><td>"+c[1]+"</td><td>Sin cotización</td><td>Sin dato</td><td class=\"bad\">Sin cobertura</td></tr>"});
+document.getElementById("tb").innerHTML=h;
+var wa=document.getElementById("wa"),cp=document.getElementById("cp");
+cp.onclick=function(){
+var done=function(){cp.textContent="Guion copiado";setTimeout(function(){cp.textContent="Copiar guion"},2000)};
+try{wa.removeAttribute("readonly");wa.select();document.execCommand("copy");wa.setAttribute("readonly","");done()}catch(e){cp.textContent="Selecciona el texto y cópialo"}
+};
+document.getElementById("au").onclick=function(){document.getElementById("lk").className="lock on"};
+})();
+</script>
+</body>
+</html>
